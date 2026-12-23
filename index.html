@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<title>Christmas surprise 🎄</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:linear-gradient(180deg,#0b1d3a,#1a3a6b 60%,#2b5a9b);font-family:'Segoe UI',sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow-x:hidden}
+.screen{display:none;width:100%;max-width:420px;position:relative;z-index:2;animation:pop .5s ease}
+.screen.on{display:block}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.big{font-size:6rem;display:inline-block;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-16px)}}
+h1{font-size:1.9rem;margin:10px 0;text-shadow:0 0 14px #fff8}
+.box{background:#ffffff26;border:1px solid #ffffff4d;border-radius:18px;padding:18px;margin:16px 0;font-size:1.1rem;line-height:1.6;min-height:96px}
+button{background:#e63946;color:#fff;border:0;padding:13px 28px;font-size:1rem;border-radius:30px;cursor:pointer;margin:6px}
+button:active{transform:scale(.95)}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:16px auto}
+.cell{aspect-ratio:1;margin:0;padding:0;border-radius:14px;background:#ffffff26;font-size:2.6rem}
+.bar{height:16px;background:#fff3;border-radius:10px;overflow:hidden;margin:12px 0}
+#fill{height:100%;width:0;background:#ffd166;transition:width 2.5s}
+.fx{position:fixed;top:-30px;pointer-events:none;z-index:1;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#mute{position:fixed;top:10px;right:10px;z-index:3;padding:8px 12px;background:#0006}
+body.knit{color:#14404c;background-color:#f6f5f2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='16'%3E%3Cpath d='M1 1Q6 5 7 14Q8 5 13 1' fill='none' stroke='%23e4e1da' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+body.knit h1{text-shadow:0 2px 0 #fff}
+body.knit .box{background:#fff;border-color:#14505e33;box-shadow:0 8px 24px #14505e1f}
+body.knit .fx{color:#8fb8cc}
+.from{margin:6px 0 20px;opacity:.85}
+.hang{display:flex;flex-direction:column;align-items:center}
+#open{position:relative;z-index:2;background:linear-gradient(#333,#0d0d0d);font-weight:700;padding:16px 44px;font-size:1.15rem;box-shadow:0 8px 20px #0004}
+#hanger{width:210px;margin-top:-20px;transform-origin:32% 4%;animation:swing 2.8s ease-in-out infinite;filter:drop-shadow(0 8px 8px #0003);position:relative;z-index:3;pointer-events:none}
+@keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+#bow{display:block;width:100%;overflow:visible;margin-top:-20px;position:relative;z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#hanger{animation:none}}
+#wishText{width:100%;margin:10px 0;padding:10px;border:0;border-radius:12px;font:inherit;font-size:1rem;resize:vertical}
+#send{background:#1f9d55}
+#send:disabled{opacity:.6}
+/* aakhri page */
+#tree{width:170px;filter:drop-shadow(0 0 22px #ffd16666);animation:bounce 3s ease-in-out infinite}
+.tl{animation:twinkle .9s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+.star{filter:drop-shadow(0 0 8px #ffd166)}
+.merry{font-family:'Great Vibes','Segoe Script',cursive;font-weight:400;font-size:3.2rem;color:#ffe29a;text-shadow:0 0 18px #ffb347aa}
+.letter{background:#fff8ea;color:#4a2c2c;border-radius:18px;padding:22px 18px;margin:14px 0;font:1.12rem/1.7 'Kalam','Segoe UI',sans-serif;border:3px solid #e8c46b;outline:1px dashed #c94f5f;outline-offset:-10px;box-shadow:0 16px 36px #0007}
+.letter p{margin:10px 0;animation:rise .8s ease both}
+.letter p:nth-child(2){animation-delay:.6s}.letter p:nth-child(3){animation-delay:1.2s}
+.letter .sign{text-align:right;padding-right:14px;font-weight:700;color:#c9364f;font-size:1.3rem}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+#s5 .box{background:#1b3563;border-color:#e8c46b88;min-height:0}
+@media(prefers-reduced-motion:reduce){#tree,.tl,.letter p{animation:none}}
+</style>
+</head>
+<body class="knit">
+<button id="mute">🔊</button>
+
+<div class="screen on" id="s1">
+  <h1>Aapke liye ek parcel aaya hai!</h1>
+  <p class="from">Sender: Mohit 💌 (Sound on rakhna 🔔)</p>
+  <div class="hang">
+    <button id="open">Parcel kholo</button>
+    <svg id="hanger" viewBox="0 0 200 190" aria-label="Uun ka snowman"><defs><pattern id="wool" width="6" height="7" patternUnits="userSpaceOnUse"><rect width="6" height="7" fill="#fdfbf6"/><path d="M0 0Q2.0999999999999996 2.1 3.0 5.95Q3.9000000000000004 2.1 6 0" fill="none" stroke="#d9d2c4" stroke-width="1.5" stroke-linecap="round"/></pattern><pattern id="cap" width="6" height="7" patternUnits="userSpaceOnUse"><rect width="6" height="7" fill="#14505e"/><path d="M0 0Q2.0999999999999996 2.1 3.0 5.95Q3.9000000000000004 2.1 6 0" fill="none" stroke="#0a2f39" stroke-width="1.5" stroke-linecap="round"/></pattern><radialGradient id="shade" cx=".35" cy=".3" r=".8"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></radialGradient></defs><path d="M72 92Q54 58 66 8" fill="none" stroke="#cfc6b6" stroke-width="15" stroke-linecap="round"/><path d="M72 92Q54 58 66 8" fill="none" stroke="url(#wool)" stroke-width="13" stroke-linecap="round"/><path d="M128 94Q156 96 162 74" fill="none" stroke="#cfc6b6" stroke-width="15" stroke-linecap="round"/><path d="M128 94Q156 96 162 74" fill="none" stroke="url(#wool)" stroke-width="13" stroke-linecap="round"/><ellipse cx="83" cy="170" rx="13" ry="16" fill="url(#wool)" stroke="#cfc6b6" stroke-width="1.5"/><ellipse cx="83" cy="170" rx="13" ry="16" fill="url(#shade)"/><ellipse cx="117" cy="170" rx="13" ry="16" fill="url(#wool)" stroke="#cfc6b6" stroke-width="1.5"/><ellipse cx="117" cy="170" rx="13" ry="16" fill="url(#shade)"/><ellipse cx="100" cy="128" rx="36" ry="40" fill="url(#wool)" stroke="#cfc6b6" stroke-width="1.5"/><ellipse cx="100" cy="128" rx="36" ry="40" fill="url(#shade)"/><ellipse cx="100" cy="64" rx="33" ry="31" fill="url(#wool)" stroke="#cfc6b6" stroke-width="1.5"/><ellipse cx="100" cy="64" rx="33" ry="31" fill="url(#shade)"/><path d="M66 54Q68 22 100 22Q133 22 134 54Q100 42 66 54Z" fill="url(#cap)"/><path d="M65 52Q100 38 135 52L134 63Q100 50 66 63Z" fill="#1b6273" stroke="#0a2f39" stroke-width="10" stroke-dasharray="1.5 4" stroke-opacity=".5"/><circle cx="100" cy="18" r="5" fill="#2196d8"/><circle cx="108" cy="14" r="5" fill="#35a9ea"/><circle cx="116" cy="19" r="5" fill="#1c86c4"/><circle cx="103" cy="26" r="5" fill="#35a9ea"/><circle cx="113" cy="27" r="5" fill="#2196d8"/><circle cx="108" cy="21" r="5" fill="#4bbcf5"/><circle cx="99" cy="23" r="5" fill="#1c86c4"/><circle cx="117" cy="25" r="5" fill="#35a9ea"/><circle cx="87" cy="70" r="4.5" fill="#1a1a22"/><circle cx="113" cy="70" r="4.5" fill="#1a1a22"/><circle cx="88.5" cy="68.5" r="1.4" fill="#fff"/><circle cx="114.5" cy="68.5" r="1.4" fill="#fff"/><circle cx="79" cy="80" r="6" fill="#ff8fa3" opacity=".55"/><circle cx="121" cy="80" r="6" fill="#ff8fa3" opacity=".55"/><path d="M98 75L120 80L98 84Z" fill="#f4822a"/><path d="M90 86Q99 93 108 86" fill="none" stroke="#1a1a22" stroke-width="2" stroke-linecap="round"/><path d="M70 90Q100 104 131 90L133 103Q100 118 68 103Z" fill="url(#cap)"/><path d="M75 101L62 142L80 148L91 108Z" fill="url(#cap)"/><path d="M63 142l-3 9M68 144l-3 9M73 146l-2 9M78 147l-1 9" stroke="#14505e" stroke-width="2.5" stroke-linecap="round"/><circle cx="104" cy="122" r="4.5" fill="#1a1a22"/><circle cx="104" cy="140" r="4.5" fill="#1a1a22"/></svg>
+  </div>
+  <svg id="bow" viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M-200 72H600" stroke="#0d3a47" stroke-width="8"/><path d="M-200 72H600" stroke="#2b6b7c" stroke-width="4.4" stroke-dasharray="3 4"/></g><g fill="none" stroke-linecap="round"><path d="M278 -122C310 -60 232 40 250 108C268 140 232 150 204 120C194 108 190 88 190 72" stroke="#0d3a47" stroke-width="8"/><path d="M278 -122C310 -60 232 40 250 108C268 140 232 150 204 120C194 108 190 88 190 72" stroke="#2b6b7c" stroke-width="4.4" stroke-dasharray="3 4"/></g><g fill="none" stroke-linecap="round"><path d="M190 72C160 40 112 18 108 48C104 78 160 76 190 72C220 40 272 16 276 46C280 76 220 76 190 72" stroke="#0d3a47" stroke-width="8"/><path d="M190 72C160 40 112 18 108 48C104 78 160 76 190 72C220 40 272 16 276 46C280 76 220 76 190 72" stroke="#2b6b7c" stroke-width="4.4" stroke-dasharray="3 4"/></g><g fill="none" stroke-linecap="round"><path d="M190 72C178 96 140 96 146 140" stroke="#0d3a47" stroke-width="8"/><path d="M190 72C178 96 140 96 146 140" stroke="#2b6b7c" stroke-width="4.4" stroke-dasharray="3 4"/></g><ellipse cx="190" cy="72" rx="12" ry="15" fill="#14505e" stroke="#0a2f39" stroke-width="2"/></svg>
+</div>
+
+<div class="screen" id="s2">
+  <div class="big">⛄</div>
+  <div class="box" id="talk"></div>
+  <button id="next">Aage bolo ➜</button>
+</div>
+
+<div class="screen" id="s3">
+  <h1>Zero-Kaata khelo! ⭐</h1>
+  <p>Tum ⭐ ho, Snowman ⛄ hai</p>
+  <div id="board"></div>
+  <p id="msg">Pehli chaal tumhari 😊</p>
+</div>
+
+<div class="screen" id="s4">
+  <h1>Nice List Checking... 🔍</h1>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="box" id="result">Santa file dekh raha hai...</div>
+  <button id="last" style="display:none">Mera gift do 🎁</button>
+</div>
+
+<div class="screen" id="s5">
+  <svg id="tree" viewBox="0 0 200 200" aria-label="Christmas tree"><rect x="88" y="165" width="24" height="26" rx="4" fill="#8a5a3b"/>
+<g fill="#2fa37c" stroke="#2fa37c" stroke-width="10" stroke-linejoin="round"><path d="M100 30L140 82H60Z"/><path d="M100 62L152 124H48Z"/><path d="M100 98L166 168H34Z"/></g>
+<path d="M68 80Q100 96 128 74M56 120Q100 140 140 108M44 162Q100 182 156 146" fill="none" stroke="#ffe7a3" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><circle class="tl" cx="88" cy="62" r="5" fill="#ff6f91" style="animation-delay:0.0s"/><circle class="tl" cx="114" cy="70" r="5" fill="#ffd166" style="animation-delay:0.18s"/><circle class="tl" cx="74" cy="98" r="5" fill="#7fd8ff" style="animation-delay:0.36s"/><circle class="tl" cx="103" cy="104" r="5" fill="#ff6f91" style="animation-delay:0.54s"/><circle class="tl" cx="130" cy="110" r="5" fill="#ffd166" style="animation-delay:0.72s"/><circle class="tl" cx="56" cy="140" r="5" fill="#ffd166" style="animation-delay:0.8999999999999999s"/><circle class="tl" cx="88" cy="146" r="5" fill="#7fd8ff" style="animation-delay:1.08s"/><circle class="tl" cx="120" cy="142" r="5" fill="#ff6f91" style="animation-delay:1.26s"/><circle class="tl" cx="146" cy="150" r="5" fill="#7fd8ff" style="animation-delay:1.44s"/>
+<path class="star" d="M100 4l8 17 18 2-13 13 4 18-17-9-17 9 4-18-13-13 18-2z" fill="#ffd166"/></svg>
+  <h1 class="merry">Merry Christmas!</h1>
+  <div class="letter">
+    <p>Santa toh saal mein ek baar aata hai,<br>par tumhari smile saal bhar bani rahe. 😊</p>
+    <p>Aane wala New Year tumhare liye<br>khushiyon se bhara ho ✨</p>
+    <p class="sign">— Mohit</p>
+  </div>
+  <div class="box">
+    <label for="wishText"><b>Apni ek pyari si wish batao ✨</b></label>
+    <textarea id="wishText" rows="3" placeholder="Apni wish yahan likhiye..."></textarea>
+    <button type="button" id="send">Santa ko bhejo 💌</button>
+    <p id="status" role="status"></p>
+  </div>
+  <button id="again">Dobara dekho 🔁</button>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const show=id=>{document.body.classList.toggle('knit',id==='s1'||id==='s2');document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')};
+
+// Music: christmas.mp3 (isi folder mein)
+const song=new Audio('christmas.mp3');song.loop=true;
+function startMusic(){song.play().catch(()=>{})}
+$('mute').onclick=()=>{song.muted=!song.muted;$('mute').textContent=song.muted?'🔇':'🔔'};
+
+function drop(ch,time){
+  const f=document.createElement('div');f.className='fx';f.textContent=ch;
+  f.style.left=Math.random()*95+'vw';f.style.fontSize=12+Math.random()*16+'px';
+  f.style.animationDuration=time+Math.random()*4+'s';
+  document.body.appendChild(f);setTimeout(()=>f.remove(),(time+4)*1000);
+}
+setInterval(()=>drop('❄',5),280);
+
+const lines=[
+ "Hii! 👋 Main Snowman hoon. Mohit ne bheja hai, itni thand mein!",
+ "Tumhare liye cookies laaya tha... raaste mein bhookh lag gayi. Sorry 🍪",
+ "Santa se tumhari sifarish bhi ki hai. Thodi rishwat bhi di hai 🤫",
+ "Par gift free mein nahi milega. Ek chhota sa game khelo!"
+];
+let i=0,timer;
+function type(text){
+  clearInterval(timer);const c=Array.from(text);let k=0;$('talk').textContent='';
+  timer=setInterval(()=>{$('talk').textContent+=c[k++];if(k>=c.length)clearInterval(timer)},30);
+}
+$('open').onclick=()=>{startMusic();show('s2');type(lines[0])};
+$('next').onclick=()=>{++i<lines.length?type(lines[i]):show('s3')};
+
+const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+let b=Array(9).fill(''),busy=false,tries=0;
+const cells=b.map((_,k)=>{const c=document.createElement('button');c.className='cell';c.setAttribute('aria-label','Box '+(k+1));c.onclick=()=>move(k);$('board').appendChild(c);return c});
+const won=m=>W.some(l=>l.every(k=>b[k]===m));
+const empty=()=>b.map((v,k)=>v?-1:k).filter(k=>k>=0);
+function put(k,m){b[k]=m;cells[k].textContent=m}
+// Snowman thoda bhola hai, taaki player jeet sake
+function pick(){
+  const find=m=>empty().find(k=>{b[k]=m;const r=won(m);b[k]='';return r});
+  let k=find('⛄');
+  if(k===undefined&&Math.random()<.5)k=find('⭐');
+  if(k===undefined){const e=empty();k=e[Math.floor(Math.random()*e.length)]}
+  return k;
+}
+function move(k){
+  if(busy||b[k])return;
+  put(k,'⭐');
+  if(won('⭐'))return end('Tum jeet gaye! 🎉',true);
+  if(!empty().length)return end('Barabar! 🤝',false);
+  busy=true;$('msg').textContent='Snowman soch raha hai... 🤔';
+  setTimeout(()=>{
+    put(pick(),'⛄');
+    if(won('⛄'))return end('Snowman jeet gaya 😜',false);
+    if(!empty().length)return end('Barabar! 🤝',false);
+    busy=false;$('msg').textContent='Ab tumhari baari ⭐';
+  },500);
+}
+function end(text,win){
+  busy=true;
+  const pass=win||++tries>=3;
+  $('msg').textContent=text+(pass?' Gift pakka!':' Ek baar aur...');
+  setTimeout(()=>{
+    if(!pass){b.fill('');cells.forEach(c=>c.textContent='');busy=false;$('msg').textContent='Phir se! Tumhari chaal ⭐';return}
+    show('s4');
+    setTimeout(()=>$('fill').style.width='100%',100);
+    setTimeout(()=>{$('result').innerHTML="✅ Result: <b>Nice List mein ho!</b><br>Cuteness: 100%<br>Nakhre: thode zyada, par chalega 😄";$('last').style.display='inline-block'},2800);
+  },1500);
+}
+$('last').onclick=()=>{show('s5');for(let k=0;k<20;k++)setTimeout(()=>drop(['✨','💖','⭐','🎁'][k%4],3),k*90)};
+// web3forms.com se mili Access Key yahan paste karo
+const ACCESS_KEY='472fa2ae-f3b9-4fee-8f1f-f3d41e9f6ff7';
+$('send').onclick=async()=>{
+  const wish=$('wishText').value.trim(),st=$('status'),btn=$('send');
+  if(!wish){st.textContent='Pehle apni wish likhiye 😊';$('wishText').focus();return}
+  btn.disabled=true;st.textContent='Bhej rahe hain... ✈️';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:ACCESS_KEY,subject:'Nayi Christmas wish ✨',message:wish})});
+    if(!(await r.json()).success)throw 0;
+    st.textContent='Aapki wish Santa tak pahunch gayi 💖';$('wishText').value='';
+  }catch(e){st.textContent='Wish nahi gayi. Internet check karke dobara bhejiye.'}
+  btn.disabled=false;
+};
+$('again').onclick=()=>location.reload();
+</script>
+</body>
+</html>
